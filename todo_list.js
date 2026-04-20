@@ -1,44 +1,33 @@
-body {
-  font-family: Arial;
-  background: #f4f4f4;
-  display: flex;
-  justify-content: center;
-  margin-top: 50px;
-}
+const addBtn = document.getElementById("addBtn");
+const input = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
 
-.container {
-  background: white;
-  padding: 20px;
-  width: 300px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
+addBtn.addEventListener("click", addTask);
 
-input {
-  width: 70%;
-  padding: 8px;
-}
+function addTask() {
+  const taskText = input.value.trim();
 
-button {
-  padding: 8px;
-  cursor: pointer;
-}
+  if (taskText === "") return;
 
-ul {
-  list-style: none;
-  padding: 0;
-}
+  const li = document.createElement("li");
+  li.textContent = taskText;
 
-li {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px;
-  margin-top: 5px;
-  background: #eee;
-  border-radius: 5px;
-}
+  // Mark as completed
+  li.addEventListener("click", () => {
+    li.classList.toggle("completed");
+  });
 
-.completed {
-  text-decoration: line-through;
-  color: gray;
+  // Delete button
+  const delBtn = document.createElement("button");
+  delBtn.textContent = "X";
+
+  delBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    li.remove();
+  });
+
+  li.appendChild(delBtn);
+  taskList.appendChild(li);
+
+  input.value = "";
 }
